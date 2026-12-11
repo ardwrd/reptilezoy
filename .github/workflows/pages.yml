@@ -24,6 +24,15 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /reptilezoy
           NEXT_TELEMETRY_DISABLED: '1'
+      - name: Verify static export
+        run: |
+          set -eu
+          test -s out/index.html
+          test -s out/produk/leopard-gecko/index.html
+          test -d out/_next/static
+          grep -q 'Dunia kecil' out/index.html
+          grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
+          printf '%s\n' "$GITHUB_SHA" > out/deployment-version.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -37,3 +46,22 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published website
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          base="${SITE_URL%/}"
+          for attempt in $(seq 1 12); do
+            if [ "$(curl -fsSL --max-time 15 "$base/deployment-version.txt?rev=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ] &&
+               curl -fsSL --max-time 15 "$base/?rev=$GITHUB_SHA" -o /tmp/rz-home.html &&
+               curl -fsSL --max-time 15 "$base/produk/leopard-gecko/?rev=$GITHUB_SHA" -o /tmp/rz-product.html &&
+               grep -q 'Dunia kecil' /tmp/rz-home.html &&
+               grep -q 'Leopard Gecko' /tmp/rz-product.html; then
+              echo "Published homepage and product route verified."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Published site does not yet match this deployment."
+          exit 1
