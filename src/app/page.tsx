@@ -45,7 +45,7 @@ useEffect(()=>{if(dialog&&!closing)dialogRef.current?.focus({preventScroll:true}
 useEffect(()=>{
  if(!menu)return;
  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenu(false);document.querySelector<HTMLElement>('.rz-menu-trigger')?.focus()}};
- const onResize=()=>{if(window.innerWidth>700)setMenu(false)};
+ const onResize=()=>{if(window.innerWidth>1100)setMenu(false)};
  document.addEventListener('keydown',onKey);window.addEventListener('resize',onResize);
  return()=>{document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onResize)};
 },[menu]);
