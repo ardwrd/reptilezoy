@@ -1,0 +1,4 @@
+import type {CSSProperties} from 'react';
+export function Skeleton({className='',style}:{className?:string;style?:CSSProperties}){return <span aria-hidden="true" className={'rz-skeleton '+className} style={style}/>}
+export function ProductCardSkeleton(){return <article className="product-card rz-product-skeleton" aria-hidden="true"><Skeleton className="photo rz-photo-skeleton"/><div className="meta"><Skeleton className="rz-line" style={{width:'45%'}}/></div><h3><Skeleton className="rz-line" style={{width:'75%'}}/></h3><div className="price"><Skeleton className="rz-line" style={{width:'50%'}}/></div><Skeleton className="btn rz-button-skeleton"/></article>}
+export function ProductGridSkeleton({count=4}:{count?:number}){return <><span className="rz-sr-only" role="status">Memuat produk...</span>{Array.from({length:count},(_,i)=><ProductCardSkeleton key={i}/>)}</>}

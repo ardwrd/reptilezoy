@@ -1,3 +1,10 @@
 export type Product={id:string;name:string;category:string;price:number};
-export const products:Product[]=[{id:'lg',name:'Leopard Gecko',category:'Gecko',price:350000},{id:'pf',name:'Pacman Frog',category:'Kodok',price:250000},{id:'ax',name:'Axolotl Leucistic',category:'Amfibi',price:300000},{id:'aft',name:'African Fat Tail',category:'Gecko',price:500000}];
 export const rupiah=(n:number)=>'Rp'+n.toLocaleString('id-ID');
+export async function loadProducts(signal?:AbortSignal):Promise<Product[]>{
+ const base=process.env.NEXT_PUBLIC_BASE_PATH||'';
+ const response=await fetch(base+'/data/products.json',{signal});
+ if(!response.ok)throw new Error('Unable to load products');
+ const data:unknown=await response.json();
+ if(!Array.isArray(data)||!data.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&typeof p.category==='string'&&typeof p.price==='number'))throw new Error('Invalid product data');
+ return data as Product[];
+}
