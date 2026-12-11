@@ -356,3 +356,12 @@
 .rz-related .product-card .photo>span{font-size:18px;line-height:1.25}
 .rz-related .product-card .photo>small{font-size:11px}
 @media(max-width:700px){.rz-related .product-card .photo>span,.rz-related .product-card .photo>small{display:none}.rz-detail-shell .header:has(.main-nav.open){z-index:16}}
+
+/* Cart badge — one count per unique animal/product ID. */
+.rz-cart-button{position:relative;overflow:visible;isolation:isolate}
+.rz-cart-badge{position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;padding:0 3px;display:grid;place-items:center;border-radius:999px;background:var(--green);color:#fff;border:1.5px solid #fff;font-size:10px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;pointer-events:none;transform-origin:center;animation:rz-cart-badge-in 260ms var(--rz-motion-ease-interactive) both}
+@keyframes rz-cart-badge-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.rz-add-cart[aria-disabled=true]{cursor:default}
+.rz-add-cart[aria-disabled=true]:active,.rz-add-cart[aria-disabled=true]:hover>svg,.rz-add-cart[aria-disabled=true]:active>svg{transform:none}
+@media(max-width:700px){.rz-cart-badge{top:-6px;right:-7px;min-width:16px;height:16px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.rz-cart-badge{animation:none}}
