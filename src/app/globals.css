@@ -46,16 +46,22 @@
 .rz-carousel-slide.is-current{opacity:1;visibility:visible}
 .rz-carousel-slide img{width:100%;height:100%;object-fit:cover}
 .rz-slide-arrow,.rz-slide-toggle{position:absolute;display:grid;place-items:center;border:0;background:transparent;color:#fff;z-index:2;padding:0}
-.rz-slide-arrow{width:44px;height:44px;top:52%;transform:translateY(-50%);transition:background 200ms var(--rz-motion-standard);border-radius:6px}
-.rz-slide-arrow svg.svg-inline--fa{width:24px;height:24px}
-.rz-slide-prev{left:2px}.rz-slide-next{right:2px}
-.rz-slide-arrow:hover,.rz-slide-arrow:focus-visible{background:#203b2d22}
+/* Icon-only micro-interaction: stable hit area, transparent surface. */
+.rz-slide-arrow{width:44px;height:44px;top:52%;transform:translateY(-50%);border-radius:6px;background:transparent;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.rz-slide-arrow svg.svg-inline--fa{width:24px;height:24px;transform-origin:center;transition:transform 260ms cubic-bezier(.25,.7,.25,1)}
+.rz-slide-prev{left:2px;--rz-arrow-direction:-3px}.rz-slide-next{right:2px;--rz-arrow-direction:3px}
+.rz-slide-arrow:hover,.rz-slide-arrow:active,.rz-slide-arrow:focus-visible{background:transparent;box-shadow:none}
+@media(hover:hover) and (pointer:fine){
+ .rz-slide-arrow:hover svg.svg-inline--fa{transform:translateX(var(--rz-arrow-direction)) scale(1.08)}
+}
+.rz-slide-arrow:active svg.svg-inline--fa{transform:scale(.92);transition-duration:120ms}
+.rz-slide-arrow:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 .rz-slide-toggle{width:34px;height:34px;right:12px;bottom:12px;background:#203b2d88;border-radius:5px;opacity:0;transition:opacity 200ms}
 .rz-slide-toggle svg.svg-inline--fa{width:13px;height:13px}
 .rz-featured-carousel:hover .rz-slide-toggle,.rz-featured-carousel:focus-within .rz-slide-toggle,.rz-slide-toggle.is-paused{opacity:1}
 @media(max-width:700px){
  .rz-slide-arrow{opacity:0}
- .rz-slide-arrow:focus-visible{opacity:1;background:#203b2d55}
+ .rz-slide-arrow:focus-visible{opacity:1;background:transparent}
  .rz-slide-toggle{opacity:1;width:28px;height:28px;right:8px;bottom:8px}
 }
-@media(prefers-reduced-motion:reduce){.rz-carousel-slide,.rz-slide-arrow,.rz-slide-toggle{transition:none}}
+@media(prefers-reduced-motion:reduce){.rz-carousel-slide,.rz-slide-arrow,.rz-slide-toggle,.rz-slide-arrow svg.svg-inline--fa{transition:none}.rz-slide-arrow:hover svg.svg-inline--fa,.rz-slide-arrow:active svg.svg-inline--fa{transform:none}}
