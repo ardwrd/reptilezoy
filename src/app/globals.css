@@ -53,3 +53,24 @@
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
 }
+
+/* Featured Gecko image slideshow — SVG R02 geometry preserved. */
+.rz-featured-carousel{position:relative;min-width:0;touch-action:pan-y}
+.rz-featured-carousel .rz-featured-photo{position:relative;display:block}
+.rz-carousel-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity 420ms var(--rz-motion-standard),visibility 420ms;pointer-events:none}
+.rz-carousel-slide.is-current{opacity:1;visibility:visible}
+.rz-carousel-slide img{width:100%;height:100%;object-fit:cover}
+.rz-slide-arrow,.rz-slide-toggle{position:absolute;display:grid;place-items:center;border:0;background:transparent;color:#fff;z-index:2;padding:0}
+.rz-slide-arrow{width:44px;height:44px;top:52%;transform:translateY(-50%);transition:background 200ms var(--rz-motion-standard);border-radius:6px}
+.rz-slide-arrow svg.svg-inline--fa{width:24px;height:24px}
+.rz-slide-prev{left:2px}.rz-slide-next{right:2px}
+.rz-slide-arrow:hover,.rz-slide-arrow:focus-visible{background:#203b2d22}
+.rz-slide-toggle{width:34px;height:34px;right:12px;bottom:12px;background:#203b2d88;border-radius:5px;opacity:0;transition:opacity 200ms}
+.rz-slide-toggle svg.svg-inline--fa{width:13px;height:13px}
+.rz-featured-carousel:hover .rz-slide-toggle,.rz-featured-carousel:focus-within .rz-slide-toggle,.rz-slide-toggle.is-paused{opacity:1}
+@media(max-width:700px){
+ .rz-slide-arrow{opacity:0}
+ .rz-slide-arrow:focus-visible{opacity:1;background:#203b2d55}
+ .rz-slide-toggle{opacity:1;width:28px;height:28px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.rz-carousel-slide,.rz-slide-arrow,.rz-slide-toggle{transition:none}}
