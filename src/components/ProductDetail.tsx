@@ -7,6 +7,7 @@ import {faWhatsapp} from '@fortawesome/free-brands-svg-icons';
 import {productHref,rupiah,type Product} from '../lib/products';
 import DetailShell,{homeCategory} from './DetailShell';
 import {useCart} from '../hooks/useCart';
+import {addCartItem} from '../lib/cart';
 import {useViewportReveal} from '../hooks/useViewportReveal';
 const root=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/';
 const wa='https://wa.me/6282137374647';
@@ -15,7 +16,7 @@ function Placeholder({label,short=false}:{label:string;short?:boolean}){return <
 export default function ProductDetail({product:p,related}:{product:Product;related:Product[]}){
  useViewportReveal();
  const [cart,setCart]=useCart();
- const inCart=cart.some(item=>item.id===p.id);
+ const quantity=cart.find(item=>item.id===p.id)?.quantity||0;
  const [index,setIndex]=useState(0),[sticky,setSticky]=useState(false),[added,setAdded]=useState(false);
  const actions=useRef<HTMLDivElement>(null),touch=useRef<{x:number;y:number}|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const isLeopard=p.id==='lg'||p.id==='lg-albino';
@@ -25,7 +26,7 @@ export default function ProductDetail({product:p,related}:{product:Product;relat
  const waProduct=wa+'?text='+encodeURIComponent('Halo Reptilezoy, saya ingin menanyakan '+p.name+'. Mohon konfirmasi ketersediaan dan pengiriman.');
  const allHref=homeCategory(p.category);
  const move=(step:number)=>setIndex(i=>(i+step+photos.length)%photos.length);
- function add(){if(inCart)return;setCart(prev=>prev.some(item=>item.id===p.id)?prev:[...prev,p]);setAdded(true);if(timer.current!==null)clearTimeout(timer.current);timer.current=setTimeout(()=>{setAdded(false);timer.current=null},1600)}
+ function add(){setCart(prev=>addCartItem(prev,p));setAdded(true);if(timer.current!==null)clearTimeout(timer.current);timer.current=setTimeout(()=>{setAdded(false);timer.current=null},1600)}
  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current)},[]);
  useEffect(()=>{const el=actions.current;if(!el||!('IntersectionObserver'in window))return;const observer=new IntersectionObserver(([entry])=>setSticky(!entry.isIntersecting&&entry.boundingClientRect.bottom<=0),{threshold:0});observer.observe(el);return()=>observer.disconnect()},[]);
  const info=[['Kategori',family],['Morph','Belum dicantumkan'],['Jenis kelamin','Belum diketahui'],['Umur','Belum dicantumkan'],['Kode produk',p.id==='lg'?'LG-001 (contoh)':'Belum dicantumkan']];
@@ -43,12 +44,12 @@ export default function ProductDetail({product:p,related}:{product:Product;relat
  </div>
  <div className="rz-detail-heading" data-rz-entrance><div className="rz-detail-kicker desktop"><strong>{categoryLabel} / {family}</strong><span>Detail produk</span></div><h1>{p.name}</h1>{species&&<p className="rz-scientific">{species}</p>}<div className="rz-detail-price"><strong>{rupiah(p.price)}</strong><span>Tersedia</span></div></div>
  <div className="rz-animal-info" data-rz-entrance><h2>Informasi hewan</h2><dl>{info.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
- <div className="rz-purchase-actions" ref={actions} data-rz-entrance><button type="button" className="btn green rz-add-cart" aria-disabled={inCart} onClick={add}>{inCart?(added?'Ditambahkan ke Keranjang':'Sudah di Keranjang'):'Masukkan Keranjang'}<FontAwesomeIcon icon={inCart?faCheck:faBagShopping}/></button><a className="btn rz-detail-outline" href={waProduct}>Tanya Admin via WhatsApp<FontAwesomeIcon icon={faWhatsapp}/></a><p>Konfirmasi ketersediaan dan pengiriman bersama admin.</p></div>
+ <div className="rz-purchase-actions" ref={actions} data-rz-entrance><button type="button" className="btn green rz-add-cart" onClick={add}>{added?'Ditambahkan ke Keranjang':'Masukkan Keranjang'}<FontAwesomeIcon icon={added?faCheck:faBagShopping}/></button><a className="btn rz-detail-outline" href={waProduct}>Tanya Admin via WhatsApp<FontAwesomeIcon icon={faWhatsapp}/></a><p>Konfirmasi ketersediaan dan pengiriman bersama admin.</p></div>
  </section>
  <section className="rz-detail-description"><article data-rz-entrance><h2>Tentang hewan ini</h2><p>{isLeopard?'Leopard gecko merupakan salah satu jenis gecko. Setiap individu dapat memiliki corak, warna, dan karakteristik yang berbeda. Periksa foto serta informasi sebelum memesan.':'Setiap individu dapat memiliki corak, warna, dan karakteristik yang berbeda. Periksa foto serta informasi sebelum memesan.'}</p><h3>Catatan produk</h3><p>Deskripsi, kondisi, dan riwayat perawatan mengikuti data breeder.</p></article><aside className="rz-before-order" data-rz-entrance><h2>Sebelum memesan</h2><ol>{['Periksa informasi dan foto hewan.','Tanyakan perawatan dan ketersediaan.','Konfirmasi biaya serta metode pengiriman.'].map((t,i)=><li key={t}><b>0{i+1}</b><span>{t}</span></li>)}</ol></aside></section>
  <section className="rz-related"><div className="section-top" data-rz-entrance><div><h2>Koleksi lainnya</h2><p>Temukan pilihan {categoryLabel.toLowerCase()} lain dari katalog kami.</p></div><a className="all desktop" href={allHref}>Lihat semua {categoryLabel}<FontAwesomeIcon icon={faArrowRight}/></a></div><div className="product-grid">{related.map((item,i)=><article className={'product-card rz-related-card'+(i>1?' desktop':'')} key={item.id} data-rz-entrance><Placeholder label={item.name}/><div className="meta"><span>{item.category} · Contoh</span><span className="rz-related-stock">Tersedia</span></div><h3>{item.name}</h3><div className="price">{rupiah(item.price)}</div><Link className="btn green" href={productHref(item)}>Lihat Detail<FontAwesomeIcon icon={faArrowRight}/></Link></article>)}</div><a className="btn rz-detail-outline mobile" href={allHref}>Lihat semua {categoryLabel}<FontAwesomeIcon icon={faArrowRight}/></a></section>
  <aside className="rz-detail-consult" data-rz-entrance><div><h2>Masih punya pertanyaan?</h2><p>Admin siap membantu kamu memilih hewan dan memahami proses pemesanan.</p></div><a className="btn green" href={wa}>Tanya Admin<FontAwesomeIcon icon={faWhatsapp}/></a></aside>
  </main>
- <div className={'rz-sticky-purchase'+(sticky?' visible':'')} aria-hidden={!sticky} inert={!sticky}><div><span>{p.name}</span><strong>{rupiah(p.price)}</strong></div><div className="rz-sticky-actions"><button className="btn green rz-add-cart" aria-disabled={inCart} onClick={add}>{inCart?'Sudah di Keranjang':'Masukkan Keranjang'}<FontAwesomeIcon icon={inCart?faCheck:faBagShopping}/></button><a className="btn rz-detail-outline" href={waProduct}>Chat Admin<FontAwesomeIcon icon={faWhatsapp}/></a></div></div>
- <span className="rz-sr-only" role="status">{added?p.name+' ditambahkan ke keranjang demo.':''}</span></DetailShell>
+ <div className={'rz-sticky-purchase'+(sticky?' visible':'')} aria-hidden={!sticky} inert={!sticky}><div><span>{p.name}</span><strong>{rupiah(p.price)}</strong></div><div className="rz-sticky-actions"><button className="btn green rz-add-cart" onClick={add}>{added?'Ditambahkan':'Masukkan Keranjang'}<FontAwesomeIcon icon={added?faCheck:faBagShopping}/></button><a className="btn rz-detail-outline" href={waProduct}>Chat Admin<FontAwesomeIcon icon={faWhatsapp}/></a></div></div>
+ <span className="rz-sr-only" role="status">{added?p.name+' ditambahkan. Jumlah dalam keranjang: '+quantity:''}</span></DetailShell>
 }

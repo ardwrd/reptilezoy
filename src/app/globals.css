@@ -365,3 +365,21 @@
 .rz-add-cart[aria-disabled=true]:active,.rz-add-cart[aria-disabled=true]:hover>svg,.rz-add-cart[aria-disabled=true]:active>svg{transform:none}
 @media(max-width:700px){.rz-cart-badge{top:-6px;right:-7px;min-width:16px;height:16px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.rz-cart-badge{animation:none}}
+
+/* Quantity per product, unique product count in header. */
+.rz-cart-summary{font-size:13px;color:var(--muted)}
+.rz-cart-items{display:grid;gap:12px}
+.rz-cart-line{padding:12px 0;border-bottom:1px solid #dce4d6;display:grid;gap:10px}
+.rz-cart-line-name{display:grid;gap:3px;font-size:15px}
+.rz-cart-line-name>span{font-size:12px;color:var(--muted)}
+.rz-cart-line-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rz-qty-control{display:flex;align-items:center;border:1px solid #d4dfcf;border-radius:6px;overflow:hidden}
+.rz-qty-control>button{border:0;background:white;width:36px;height:36px;font-size:18px;transition:background-color var(--rz-motion-hover),color var(--rz-motion-hover)}
+.rz-qty-control>button:disabled{color:#a5b0a3;cursor:default}
+.rz-qty-control>button:not(:disabled):active{background:var(--light)}
+.rz-qty-control>output{min-width:30px;text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.rz-cart-subtotal{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+.rz-cart-line .rz-text-action{font-size:12px}
+.rz-cart-total{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700}
+@media(hover:hover) and (pointer:fine){.rz-qty-control>button:not(:disabled):hover{background:var(--light);color:var(--green)}}
+@media(prefers-reduced-motion:reduce){.rz-qty-control>button{transition:none}}
