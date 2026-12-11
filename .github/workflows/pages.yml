@@ -30,6 +30,19 @@ jobs:
           test -s out/index.html
           test -s out/produk/leopard-gecko/index.html
           test -d out/_next/static
+          test -s out/katalog/index.html
+          test -s out/kategori/gecko/index.html
+          test -s out/keranjang/index.html
+          test -s out/konfirmasi-pemesanan/index.html
+          test -s out/tentang-kami/index.html
+          test -s out/pameran/index.html
+          test -s out/pameran/petverse-adventure/index.html
+          test -s out/panduan-perawatan/index.html
+          test -s out/panduan-perawatan/leopard-gecko/index.html
+          test -s out/cara-pemesanan/index.html
+          test -s out/kontak-lokasi/index.html
+          test -s out/kebijakan-toko/index.html
+          test -s out/faq/index.html
           grep -q 'Dunia kecil' out/index.html
           grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
           printf '%s\n' "$GITHUB_SHA" > out/deployment-version.txt

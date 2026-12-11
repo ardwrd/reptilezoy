@@ -1,0 +1,3 @@
+# R15 frontend handoff
+Source: Reptilezoy_UI_Desktop_Mobile_Approved_R15, dated 2026-12-12.
+All 15 template types have Next.js routes; additional category and product routes are generated statically. Desktop 1440 and mobile 390 are the reference widths. Contact uses provisional A (mobile follows A). Tablet layout is adaptive, not a signed-off tablet UI. Product records/prices/availability are examples; actual stock and images are not integrated. Video URLs and social accounts are not verified. Checkout prepares WhatsApp message, not a real payment/order. Shipping and policy text need owner approval. Cart quantity and quick-add intentionally extend the static artwork per user instruction. Visual comparison and browser interaction acceptance remain pending.
