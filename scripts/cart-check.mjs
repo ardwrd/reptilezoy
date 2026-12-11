@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {normalizeCart,addCartItem,changeCartQuantity,cartTotal,cartQuantity} from '../src/lib/cart.ts';
+const g={id:'lg',name:'Leopard Gecko',category:'Gecko',price:350000};
+const f={id:'pf',name:'Pacman Frog',category:'Kodok',price:250000};
+let cart=[];
+for(let i=0;i<3;i++)cart=addCartItem(cart,g);
+assert.equal(cart.length,1);assert.equal(cartQuantity(cart),3);assert.equal(cartTotal(cart),1050000);
+cart=addCartItem(cart,f);cart=addCartItem(cart,f);
+assert.equal(cart.length,2);assert.equal(cartQuantity(cart),5);assert.equal(cartTotal(cart),1550000);
+cart=changeCartQuantity(cart,'lg',-1);assert.equal(cartQuantity(cart),4);
+cart=cart.filter(p=>p.id!=='lg');assert.equal(cart.length,1);assert.equal(cartTotal(cart),500000);
+assert.equal(normalizeCart([g,g,{...g,quantity:2}])[0].quantity,4);
+console.log('Cart: unique ID, repeated quantity, totals, removal and legacy migration passed.');

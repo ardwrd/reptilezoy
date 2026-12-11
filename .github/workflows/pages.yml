@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - uses: actions/configure-pages@v5
       - run: npm install --no-audit --no-fund
+      - name: Verify cart logic
+        run: node --experimental-strip-types scripts/cart-check.mjs
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /reptilezoy

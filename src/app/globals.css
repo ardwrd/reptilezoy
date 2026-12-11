@@ -594,3 +594,23 @@
  .rz-read-content h2{font-size:23px}.rz-read-content p{font-size:15px}.rz-faq-row>button{font-size:15px;padding:14px 10px}
  .rz-map-placeholder{min-height:280px;margin-bottom:24px}
 }
+
+/* R15 mobile layout corrections after reference comparison. */
+.rz-page-main .rz-guide-mobile-content{flex-direction:column;gap:14px;margin:22px 0}
+.rz-guide-mobile-content h2{font-size:25px}.rz-guide-mobile-content h3{font-size:17px}.rz-guide-mobile-content article p{font-size:15px;margin-top:6px}
+.rz-guide-mobile-content ul{padding-left:18px;margin:0;color:var(--lime);font-size:15px;line-height:1.6}
+.rz-guide-mobile-content .rz-editorial-green small{font-size:12px}
+.rz-page-main .rz-page-heading.rz-sr-only{margin:0}
+.rz-detail-shell footer .contact h3>a,footer .contact h3>a{font:inherit;line-height:inherit}
+.header-search input::placeholder{color:var(--muted)}
+@media(max-width:700px){
+ .rz-page-hero:has(h1){min-height:0}
+ .rz-page-main:has(.rz-catalog-layout) .rz-page-hero{background:transparent;padding:0;color:var(--dark)}
+ .rz-page-main:has(.rz-catalog-layout) .rz-page-hero p{color:var(--muted)}
+ .rz-page-main .rz-editorial-split>.rz-editorial-green .btn,.rz-page-main .rz-editorial-panel>.btn{width:100%;white-space:normal}
+ .rz-page-main .rz-guide-card>.btn{width:100%}
+ .rz-page-main .rz-guide-detail .rz-video-bar{font-size:12px}
+ .rz-page-main:has(.rz-guide-detail) .rz-page-heading h1{font-size:32px}
+ .rz-read-layout .rz-read-nav>.rz-editorial-green{display:none}
+ .rz-read-layout:after{content:none}
+}
