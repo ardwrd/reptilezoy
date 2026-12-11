@@ -383,3 +383,25 @@
 .rz-cart-total{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700}
 @media(hover:hover) and (pointer:fine){.rz-qty-control>button:not(:disabled):hover{background:var(--light);color:var(--green)}}
 @media(prefers-reduced-motion:reduce){.rz-qty-control>button{transition:none}}
+
+/* R08 product card quick add — common action row for home and product collections. */
+.product-card .rz-card-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:8px;margin:auto 3px 4px;min-width:0}
+.product-card .rz-card-actions .btn{height:44px;min-width:0;margin:0;width:100%;border-radius:5px}
+.product-card .rz-card-actions .rz-card-detail{justify-content:center;gap:0;padding:0 8px;font-size:15px;white-space:nowrap}
+.product-card .rz-card-actions .rz-card-add{justify-content:center;gap:0;padding:0;border:1px solid var(--green);background:transparent;color:var(--green)}
+.rz-card-add>svg{width:18px;height:18px;flex:none}
+.rz-card-add[data-added=true]{background:var(--green);color:white}
+.product-card .rz-card-actions .rz-card-add-skeleton{width:44px}
+@media(hover:hover) and (pointer:fine){
+ .product-card .rz-card-add:not([data-added=true]):hover{background:#e7f1e4}
+ .product-card .rz-card-add:hover>svg{transform:scale(1.08)}
+}
+.product-card .rz-card-add:active>svg{transform:scale(.92)}
+@media(max-width:700px){
+ .product-card .rz-card-actions{gap:6px;margin:auto 0 0}
+ .product-card .rz-card-actions .rz-card-detail{font-size:clamp(11px,3.3vw,13px);padding:0 4px}
+ .product-card .rz-card-actions .rz-card-add{color:var(--green)}
+ .product-card .rz-card-actions .rz-card-add[data-added=true]{color:white}
+ .rz-card-add>svg{width:17px;height:17px}
+}
+@media(prefers-reduced-motion:reduce){.product-card .rz-card-add:hover>svg,.product-card .rz-card-add:active>svg{transform:none!important}}
