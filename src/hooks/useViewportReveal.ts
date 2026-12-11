@@ -70,7 +70,7 @@ export function useViewportReveal(){
    for(const el of pending)if(!el.isConnected){pending.delete(el);observer.unobserve(el);}
   };
   register();
-  const root=document.querySelector('.rz-home-entrance,.rz-detail-main');
+  const root=document.querySelector('.rz-home-entrance,.rz-detail-main,.rz-page-main');
   const mutations=new MutationObserver(register);
   if(root)mutations.observe(root,{childList:true,subtree:true});
   const onFocus=(event:FocusEvent)=>{

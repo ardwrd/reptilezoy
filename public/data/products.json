@@ -40,5 +40,35 @@
     "name": "African Fat Tail Oreo",
     "category": "Gecko",
     "price": 750000
+  },
+  {
+    "id": "bp",
+    "name": "Ball Python",
+    "category": "Ular",
+    "price": 1750000
+  },
+  {
+    "id": "cs",
+    "name": "Corn Snake",
+    "category": "Ular",
+    "price": 1250000
+  },
+  {
+    "id": "fbt",
+    "name": "Fire Belly Toad",
+    "category": "Kodok",
+    "price": 325000
+  },
+  {
+    "id": "tk",
+    "name": "Terrarium Kaca",
+    "category": "Perlengkapan",
+    "price": 950000
+  },
+  {
+    "id": "cg-h",
+    "name": "Crested Gecko Harlequin",
+    "category": "Gecko",
+    "price": 850000
   }
 ]
