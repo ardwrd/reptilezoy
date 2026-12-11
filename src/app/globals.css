@@ -351,3 +351,8 @@
  .rz-gallery-slide,.rz-gallery-arrow,.rz-gallery-arrow>svg,.rz-thumb,.rz-thumb>svg,.rz-breadcrumb a,.rz-sticky-purchase{transition:none!important}
  .rz-gallery-arrow:hover>svg,.rz-gallery-arrow:active>svg,.rz-thumb:active>svg{transform:none!important}
 }
+
+/* R08 related-card and purchase-state alignment. */
+.rz-related .product-card .photo>span{font-size:18px;line-height:1.25}
+.rz-related .product-card .photo>small{font-size:11px}
+@media(max-width:700px){.rz-related .product-card .photo>span,.rz-related .product-card .photo>small{display:none}.rz-detail-shell .header:has(.main-nav.open){z-index:16}}
