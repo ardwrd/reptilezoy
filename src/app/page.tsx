@@ -6,12 +6,14 @@ import {faWhatsapp} from '@fortawesome/free-brands-svg-icons';
 import {loadProducts,rupiah,type Product} from '../lib/products';
 import {ProductGridSkeleton} from '../components/loading/Skeleton';
 import FeaturedCarousel from '../components/FeaturedCarousel';
+import {useViewportReveal} from '../hooks/useViewportReveal';
 const wa='https://wa.me/6282137374647';
 const categories=[['Gecko','Gecko'],['Kodok','Kodok'],['Salamander / Newt','Amfibi'],['Ular','Ular'],['Arthropoda & Serangga','Arthropoda'],['Hewan Lainnya','Hewan Lainnya'],['Perlengkapan','Perlengkapan']];
 function Arrow(){return <FontAwesomeIcon icon={faArrowRight}/>}
 function Button({children,href=wa,variant='green',extra='',chat=false}:{children:ReactNode;href?:string;variant?:string;extra?:string;chat?:boolean}){return <a className={'btn '+variant+' '+extra} href={href}>{children}{chat?<FontAwesomeIcon icon={faWhatsapp}/>:<Arrow/>}</a>}
 function Photo({label,mobile,real=false,extra=''}:{label:string;mobile?:string;real?:boolean;extra?:string}){return <div className={'photo '+extra} data-real={real?'true':undefined}><FontAwesomeIcon icon={faCamera}/><span className={mobile?'desktop':''}>{label}</span>{mobile&&<span className="mobile">{mobile}</span>}<small>{real?'FOTO ASLI REPTILEZOY':'PLACE FOTO'}</small></div>}
 export default function Home(){
+useViewportReveal();
 const [draft,setDraft]=useState(''),[query,setQuery]=useState(''),[category,setCategory]=useState(''),[menu,setMenu]=useState(false),[selected,setSelected]=useState<Product|null>(null),[cart,setCart]=useState<Product[]>([]),[dialog,setDialog]=useState<'detail'|'cart'|null>(null);
 const [products,setProducts]=useState<Product[]>([]);
 const [pending,setPending]=useState(true),[loadError,setLoadError]=useState(false),[retry,setRetry]=useState(0);
