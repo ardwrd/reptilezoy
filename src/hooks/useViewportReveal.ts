@@ -31,6 +31,7 @@ const selector=[
 export function useViewportReveal(){
  useLayoutEffect(()=>{
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const stagger=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rz-motion-stagger'))||85;
   const registered=new WeakSet<HTMLElement>();
   const pending=new Set<HTMLElement>();
   const groups=new Map<Element,number>();
@@ -49,9 +50,9 @@ export function useViewportReveal(){
     const group=el.parentElement||el;
     const i=groups.get(group)||0;
     groups.set(group,i+1);
-    reveal(el,Math.min(i,3)*45);
+    reveal(el,Math.min(i,3)*stagger);
    }
-  },{rootMargin:'0px 0px 32px 0px',threshold:0});
+  },{rootMargin:'0px 0px 16px 0px',threshold:0});
   const register=()=>{
    const initial:HTMLElement[]=[];
    document.querySelectorAll<HTMLElement>(selector).forEach(el=>{
@@ -64,7 +65,7 @@ export function useViewportReveal(){
     else{el.dataset.rzReveal='pending';observer.observe(el);}
    });
    initial.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
-   initial.forEach((el,i)=>reveal(el,Math.min(i,4)*45));
+   initial.forEach((el,i)=>reveal(el,Math.min(i,4)*stagger));
    for(const el of pending)if(!el.isConnected){pending.delete(el);observer.unobserve(el);}
   };
   register();

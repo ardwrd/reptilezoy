@@ -18,23 +18,23 @@
 @media(max-width:700px){.rz-route-skeleton .rz-hero-skeleton{height:286px}.rz-product-skeleton .rz-button-skeleton{width:100%}}
 @media(prefers-reduced-motion:reduce){.rz-skeleton::after{animation:none;display:none}}
 
-/* Motion V1.2 — gentle, viewport-aware stagger. Resting geometry is unchanged. */
+/* Motion V1.4 — relaxed, overlapping stagger with gradual acceleration. */
 :root{
- --rz-motion-entrance:580ms;
- --rz-motion-stagger:45ms;
+ --rz-motion-entrance:850ms;
+ --rz-motion-stagger:85ms;
  --rz-motion-distance:8px;
- --rz-motion-content:240ms;
- --rz-motion-reveal-ease:cubic-bezier(.33,0,.22,1);
+ --rz-motion-content:360ms;
+ --rz-motion-reveal-ease:cubic-bezier(.42,0,.28,1);
 }
 @keyframes rz-soft-reveal{
- from{opacity:0;transform:translate3d(0,var(--rz-motion-distance),0)}
- to{opacity:1;transform:translate3d(0,0,0)}
+ 0%{opacity:0;transform:translate3d(0,var(--rz-motion-distance),0)}
+ 100%{opacity:1;transform:translate3d(0,0,0)}
 }
 @keyframes rz-content-reveal{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
  [data-rz-reveal="pending"]{opacity:0;transform:translate3d(0,var(--rz-motion-distance),0)}
  [data-rz-reveal="revealed"]{animation:rz-soft-reveal var(--rz-motion-entrance) var(--rz-motion-reveal-ease) backwards;animation-delay:var(--rz-enter-delay,0ms)}
- .product-card[data-rz-reveal="revealed"]{animation-duration:460ms}
+ .product-card[data-rz-reveal="revealed"]{animation-duration:var(--rz-motion-entrance)}
  [data-rz-reveal="pending"]:focus-within,[data-rz-reveal="revealed"]:focus-within{opacity:1;transform:none;animation:none}
 }
 @media(prefers-reduced-motion:reduce){[data-rz-reveal]{opacity:1;transform:none;animation:none}html{scroll-behavior:auto}}
