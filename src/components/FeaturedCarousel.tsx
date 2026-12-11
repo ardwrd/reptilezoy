@@ -19,8 +19,9 @@ export default function FeaturedCarousel(){
  return <section className="rz-featured-carousel" aria-label="Galeri Gecko" aria-roledescription="carousel"
  onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}
  onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false)}}
- onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}}
+ onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPaused(true);move(e.key==='ArrowLeft'?-1:1)}}}
  onTouchStart={e=>{touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}}
+ onTouchCancel={()=>{touch.current=null}}
  onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const x=e.changedTouches[0].clientX-start.x,y=e.changedTouches[0].clientY-start.y;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.3){setPaused(true);move(x<0?1:-1)}}}>
  <div className="photo rz-featured-photo" aria-live={paused||reduced?'polite':'off'}>
  {slides.map((s,i)=><div key={s.id} className={'rz-carousel-slide'+(i===index?' is-current':'')} aria-hidden={i!==index} aria-label={`${i+1} dari ${slides.length}: ${s.label}`}>

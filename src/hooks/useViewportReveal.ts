@@ -34,6 +34,7 @@ export function useViewportReveal(){
   const registered=new WeakSet<HTMLElement>();
   const pending=new Set<HTMLElement>();
   const groups=new Map<Element,number>();
+  const settle=(el:HTMLElement)=>{el.dataset.rzReveal='settled';el.style.removeProperty('--rz-enter-delay')};
   const reveal=(el:HTMLElement,delay:number,animate=true)=>{
    if(!pending.delete(el))return;
    observer.unobserve(el);
@@ -50,7 +51,7 @@ export function useViewportReveal(){
     groups.set(group,i+1);
     reveal(el,Math.min(i,3)*45);
    }
-  },{rootMargin:'0px 0px -12px 0px',threshold:0});
+  },{rootMargin:'0px 0px 32px 0px',threshold:0});
   const register=()=>{
    const initial:HTMLElement[]=[];
    document.querySelectorAll<HTMLElement>(selector).forEach(el=>{
@@ -59,7 +60,7 @@ export function useViewportReveal(){
     const r=el.getBoundingClientRect();
     if(r.height>0&&r.bottom<=0){el.dataset.rzReveal='skip';return;}
     pending.add(el);
-    if(r.height>0&&r.top<window.innerHeight-12&&r.bottom>0)initial.push(el);
+    if(r.height>0&&r.top<window.innerHeight&&r.bottom>0)initial.push(el);
     else{el.dataset.rzReveal='pending';observer.observe(el);}
    });
    initial.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
@@ -73,12 +74,14 @@ export function useViewportReveal(){
   const onFocus=(event:FocusEvent)=>{
    const target=event.target;
    if(!(target instanceof HTMLElement))return;
-   const el=target.closest<HTMLElement>('[data-rz-reveal="pending"]');
-   if(el)reveal(el,0,false);
+   const el=target.closest<HTMLElement>('[data-rz-reveal="pending"],[data-rz-reveal="revealed"]');
+   if(el){if(pending.has(el))reveal(el,0,false);else settle(el)}
   };
+  const onEnd=(event:AnimationEvent)=>{if(event.animationName==='rz-soft-reveal'&&event.target instanceof HTMLElement&&event.target.dataset.rzReveal==='revealed')settle(event.target)};
+  document.addEventListener('animationend',onEnd);
   document.addEventListener('focusin',onFocus);
   return ()=>{
-   observer.disconnect();mutations.disconnect();document.removeEventListener('focusin',onFocus);
+   observer.disconnect();mutations.disconnect();document.removeEventListener('focusin',onFocus);document.removeEventListener('animationend',onEnd);
    document.querySelectorAll<HTMLElement>('[data-rz-reveal]').forEach(el=>{delete el.dataset.rzReveal;el.style.removeProperty('--rz-enter-delay')});
   };
  },[]);
