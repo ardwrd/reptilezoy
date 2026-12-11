@@ -17,3 +17,39 @@
 .rz-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:700px){.rz-route-skeleton .rz-hero-skeleton{height:286px}.rz-product-skeleton .rz-button-skeleton{width:100%}}
 @media(prefers-reduced-motion:reduce){.rz-skeleton::after{animation:none;display:none}}
+
+/* Motion V1.1 — approved Soft Staggered Reveal. No layout changes. */
+:root{
+ --rz-motion-entrance:440ms;
+ --rz-motion-stagger:60ms;
+ --rz-motion-distance:12px;
+ --rz-motion-content:200ms;
+}
+@keyframes rz-soft-reveal{
+ from{opacity:0;transform:translateY(var(--rz-motion-distance))}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes rz-content-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .rz-home-entrance .opening>.hero,
+ .rz-home-entrance .opening>.species>.species-card,
+ .rz-home-entrance .opening>.mobile-categories,
+ .rz-home-entrance .opening>.consult,
+ .rz-home-entrance .products>.section-top{
+  animation:rz-soft-reveal var(--rz-motion-entrance) var(--rz-motion-standard) backwards;
+  animation-delay:var(--rz-enter-delay,0ms);
+ }
+ .rz-home-entrance .opening>.species>.species-card{--rz-enter-delay:70ms}
+ .rz-home-entrance .opening>.species>.species-card:nth-child(2){--rz-enter-delay:calc(70ms + var(--rz-motion-stagger))}
+ .rz-home-entrance .opening>.species>.species-card:nth-child(3){--rz-enter-delay:calc(70ms + 2 * var(--rz-motion-stagger))}
+ .rz-home-entrance .opening>.mobile-categories{--rz-enter-delay:190ms}
+ .rz-home-entrance .opening>.consult{--rz-enter-delay:200ms}
+ .rz-home-entrance .products>.section-top{--rz-enter-delay:250ms}
+ .rz-home-entrance .product-grid[data-loaded=true]{animation:rz-content-reveal var(--rz-motion-content) ease-out}
+ .rz-home-entrance .opening :focus-within,
+ .rz-home-entrance .products>.section-top:focus-within,
+ .rz-home-entrance .product-grid:focus-within{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
