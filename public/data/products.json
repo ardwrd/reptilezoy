@@ -22,5 +22,23 @@
     "name": "African Fat Tail",
     "category": "Gecko",
     "price": 500000
+  },
+  {
+    "id": "lg-albino",
+    "name": "Leopard Gecko Albino",
+    "category": "Gecko",
+    "price": 450000
+  },
+  {
+    "id": "crested",
+    "name": "Crested Gecko",
+    "category": "Gecko",
+    "price": 650000
+  },
+  {
+    "id": "aft-oreo",
+    "name": "African Fat Tail Oreo",
+    "category": "Gecko",
+    "price": 750000
   }
 ]
