@@ -252,3 +252,30 @@
 @media(min-width:701px) and (max-width:1100px) and (prefers-reduced-motion:reduce){
  .rz-filter-panel,.rz-tablet-filter-scrim,.rz-menu-scrim,.main-nav,.rz-sticky-purchase{transition:none!important}
 }
+
+/* R11 guide detail: full-width video, then 444/260 learning area. */
+.rz-guide-lesson-list{display:flex;flex-direction:column;gap:14px}
+@media(min-width:701px) and (max-width:1100px){
+ .rz-guide-layout{display:grid;grid-template-columns:minmax(0,444fr) minmax(0,260fr);gap:16px;align-items:start}
+ .rz-guide-layout .rz-guide-detail{display:contents}
+ .rz-guide-layout .rz-guide-detail>article{grid-column:1/-1;grid-row:1}
+ .rz-guide-layout .rz-guide-detail>.rz-editorial-panel{grid-column:2;grid-row:2;margin:0}
+ .rz-page-main .rz-guide-layout .rz-guide-mobile-content.mobile{display:contents!important}
+ .rz-guide-layout .rz-guide-lesson-list{grid-column:1;grid-row:2;margin:0;gap:20px;min-width:0}
+ .rz-guide-layout .rz-guide-mobile-content>.rz-editorial-green{grid-column:1/-1;grid-row:3;margin-top:8px}
+ .rz-guide-layout .rz-guide-mobile-content>.rz-editorial-green ul{color:var(--lime);font-size:15px;line-height:1.6;padding-left:18px;margin:0}
+ .rz-guide-layout .rz-guide-mobile-content>.rz-editorial-green small{color:var(--lime)}
+ .rz-guide-layout .rz-guide-detail>.rz-editorial-panel h2{font-size:24px;line-height:1.2;margin-top:0}
+ .rz-guide-layout .rz-guide-detail>.rz-editorial-panel p{font-size:15px}
+ .rz-page-main:has(.rz-guide-layout)>.rz-content-section .rz-guide-grid{grid-template-columns:1fr}
+ .rz-page-main:has(.rz-guide-layout)>.rz-content-section .rz-guide-card{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:start}
+ .rz-page-main:has(.rz-guide-layout)>.rz-content-section .rz-guide-card .photo{grid-row:span 3}
+ .rz-page-main:has(.rz-guide-layout)>.rz-content-section .rz-guide-card h3{margin:0}
+ .rz-page-main:has(.rz-guide-layout)>.rz-content-section .rz-guide-card .btn{margin:0}
+ .rz-detail-main>.rz-breadcrumb{margin-bottom:24px}
+ .rz-detail-main>.rz-breadcrumb .desktop{display:none!important}
+ .rz-detail-main>.rz-breadcrumb .mobile{display:inline!important}
+ .rz-gallery-arrow{opacity:1}
+ .rz-page-main .rz-filter-title .rz-filter-toggle{cursor:default}
+ .rz-catalog-grid .product-card .photo,.products .product-card .photo,.rz-related .product-card .photo{min-height:0}
+}
