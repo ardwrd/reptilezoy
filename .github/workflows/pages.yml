@@ -45,6 +45,12 @@ jobs:
           test -s out/kontak-lokasi/index.html
           test -s out/kebijakan-toko/index.html
           test -s out/faq/index.html
+          test -s out/admin/index.html
+          test -s out/admin/dashboard/index.html
+          test -s out/admin/login/index.html
+          test -s out/admin/forgot-password/index.html
+          test -s out/admin/reset-password/index.html
+          grep -q 'Preview R09 tahap awal' out/admin/index.html
           grep -q 'Dunia kecil' out/index.html
           grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
           printf '%s\n' "$GITHUB_SHA" > out/deployment-version.txt
