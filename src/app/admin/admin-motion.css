@@ -1,0 +1,74 @@
+/* Reptilezoy Admin Motion V1 — scoped, no runtime animation dependency. */
+.rz-admin{
+ --rza-fast:100ms;--rza-feedback:160ms;--rza-medium:220ms;--rza-enter:280ms;--rza-exit:180ms;
+ --rza-ease:cubic-bezier(.2,.75,.25,1);--rza-out:cubic-bezier(.16,1,.3,1);--rza-in:cubic-bezier(.4,0,1,1);
+}
+.rz-admin :is(button,a){transition-property:background-color,color,border-color,box-shadow,transform;transition-duration:var(--rza-feedback);transition-timing-function:var(--rza-ease)}
+.rz-admin button:active:not(:disabled),.rz-admin :is(.rza-button,.rza-secondary,.rza-danger,.rza-icon-action,.rza-nav-item,.rza-kpi-link,.rza-quick a,.rza-page-buttons button):active:not(:disabled){transform:translateY(1px);transition-duration:var(--rza-fast)}
+.rz-admin :is(input,select,textarea,.rza-password,.rza-search-field){transition:border-color var(--rza-feedback) var(--rza-ease),box-shadow var(--rza-feedback) var(--rza-ease),background-color var(--rza-feedback) var(--rza-ease)}
+.rz-admin :is(input,select,textarea):focus-visible{outline:2px solid var(--a-primary);outline-offset:2px}
+.rz-admin .rza-password:focus-within,.rz-admin .rza-search-field:focus-within{border-color:var(--a-primary);box-shadow:0 0 0 3px #14733c18;outline:0}
+.rz-admin :is(.rza-nav-item,.rza-quick a,.rza-related a) svg{transition:color var(--rza-feedback) var(--rza-ease)}
+.rz-admin .rza-motion-page{animation:rza-page-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-auth-card{animation:rza-auth-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-motion-number{font-variant-numeric:tabular-nums;animation:rza-number-enter var(--rza-medium) var(--rza-out) both}
+.rz-admin .rza-motion-icon{animation:rza-icon-enter var(--rza-feedback) var(--rza-out) both}
+.rz-admin .rza-motion-rows{animation:rza-fade-in var(--rza-feedback) var(--rza-out) both}
+.rz-admin .rza-table-card tbody tr{transition:background-color var(--rza-feedback) var(--rza-ease)}
+.rz-admin .rza-table-card tbody tr[data-selected=true]{background:var(--a-muted-surface)}
+.rz-admin .rza-table-card tbody tr:focus-within{background:#f0f4ed}
+.rz-admin .rza-status{transition:background-color var(--rza-feedback),color var(--rza-feedback)}
+.rz-admin .rza-bar i{transform-origin:left center;animation:rza-bar-grow 480ms var(--rza-out) both}
+.rz-admin .rza-chevron{transition:transform var(--rza-medium) var(--rza-ease)}
+.rz-admin .rza-profile[aria-expanded=true] .rza-chevron{transform:rotate(180deg)}
+.rz-admin .rza-profile-pop{opacity:0;visibility:hidden;transform:translateY(-5px) scale(.985);transform-origin:top right;pointer-events:none;transition:opacity var(--rza-feedback) var(--rza-in),transform var(--rza-feedback) var(--rza-in),visibility 0s linear var(--rza-feedback)}
+.rz-admin .rza-profile-pop.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto;transition:opacity var(--rza-medium) var(--rza-out),transform var(--rza-medium) var(--rza-out),visibility 0s}
+.rz-admin .rza-filter-motion{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--rza-medium) var(--rza-ease),opacity var(--rza-feedback) var(--rza-ease)}
+.rz-admin .rza-filter-motion.is-visible{grid-template-rows:1fr;opacity:1}
+.rz-admin .rza-filter-clip{overflow:hidden;min-height:0}
+.rz-admin :is(.rza-bulk,.rza-empty,.rza-message,.rza-field-error){animation:rza-feedback-enter var(--rza-medium) var(--rza-out) both}
+.rz-admin .rza-motion-spin{animation:rza-spin 850ms linear infinite}
+.rz-admin .rza-dialog[open]{animation:rza-dialog-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-dialog[open]::backdrop{animation:rza-backdrop-in var(--rza-medium) var(--rza-ease) both}
+.rz-admin .rza-drawer[open]{animation:rza-drawer-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-dialog[open].is-closing{animation:rza-exit-dialog var(--rza-exit) var(--rza-in) both;pointer-events:none}
+.rz-admin .rza-drawer[open].is-closing{animation:rza-exit-drawer var(--rza-exit) var(--rza-in) both}
+.rz-admin .rza-dialog[open].is-closing::backdrop{animation:rza-backdrop-out var(--rza-exit) var(--rza-ease) both}
+.rz-admin .rza-toast{animation:rza-toast-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-toast.is-closing{animation:rza-exit-toast var(--rza-exit) var(--rza-in) both;pointer-events:none}
+.rz-admin .rza-toast-check{animation:rza-icon-enter var(--rza-medium) var(--rza-out) both}
+.rz-admin .rza-upload:focus-within{border-color:var(--a-primary);box-shadow:0 0 0 3px #14733c18}
+@media(hover:hover) and (pointer:fine){
+ .rz-admin .rza-table-card tbody tr:not([data-selected=true]):hover{background:#f5f7f3}
+ .rz-admin .rza-kpi-link:hover{border-color:#83a78c;box-shadow:0 3px 12px #203b2d0c}
+ .rz-admin .rza-icon-action:hover,.rz-admin .rza-eye:hover,.rz-admin .rza-menu-toggle:hover{background:var(--a-muted-surface);color:var(--a-primary)}
+ .rz-admin .rza-sort:hover,.rz-admin .rza-site-link:hover,.rz-admin .rza-back:hover{color:var(--a-primary)}
+ .rz-admin .rza-page-buttons button:not(:disabled):not(.is-current):hover{background:var(--a-surface);border-color:var(--a-secondary)}
+ .rz-admin .rza-upload:hover{background:var(--a-surface)}
+}
+@media(max-width:800px){
+ .rz-admin .rza-sidebar{transition:transform var(--rza-enter) var(--rza-out),visibility 0s linear var(--rza-enter)}
+ .rz-admin .rza-sidebar.rza-open{transition:transform var(--rza-enter) var(--rza-out),visibility 0s}
+ .rz-admin .rza-scrim{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--rza-medium) var(--rza-ease),visibility 0s linear var(--rza-medium)}
+ .rz-admin .rza-scrim.is-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--rza-medium) var(--rza-ease),visibility 0s}
+}
+@keyframes rza-page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rza-auth-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rza-number-enter{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rza-icon-enter{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes rza-fade-in{from{opacity:.5}to{opacity:1}}
+@keyframes rza-feedback-enter{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rza-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rza-spin{to{transform:rotate(360deg)}}
+@keyframes rza-dialog-enter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rza-exit-dialog{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(5px) scale(.985)}}
+@keyframes rza-drawer-enter{from{opacity:.8;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes rza-exit-drawer{from{opacity:1;transform:translateX(0)}to{opacity:.8;transform:translateX(100%)}}
+@keyframes rza-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes rza-backdrop-out{from{opacity:1}to{opacity:0}}
+@keyframes rza-toast-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rza-exit-toast{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){
+ .rz-admin *, .rz-admin *::before,.rz-admin *::after,.rz-admin .rza-dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rz-admin button:active:not(:disabled),.rz-admin :is(.rza-button,.rza-secondary,.rza-danger,.rza-icon-action,.rza-nav-item,.rza-kpi-link,.rza-quick a,.rza-page-buttons button):active:not(:disabled){transform:none!important}
+}
