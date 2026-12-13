@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {initialRows,filterRows,pageCount,csvCell,csvText,validateForm} from '../src/lib/admin-demo-state.ts';
+const rows=initialRows([['B','Tersedia','12'],['A','Draft','2'],['C','Tersedia','1']]);
+assert.equal(filterRows(rows,'a',-1,'',-1,false).length,3);
+assert.deepEqual(filterRows(rows,'',1,'Tersedia',2,false).map(x=>x.cells[0]),['C','B']);
+assert.deepEqual(filterRows(rows,'',1,'',0,true).map(x=>x.cells[0]),['C','B','A']);
+assert.equal(pageCount(0,5),1);assert.equal(pageCount(11,5),3);
+assert.equal(csvCell('=1+1'),'"\'=1+1"');
+assert.equal(csvText(['Nama'],initialRows([['a"b']])),'"Nama"\r\n"a""b"');
+assert.ok(validateForm(['Nama','Stok','URL video'],['','-1','javascript:alert(1)'])[0]);
+assert.ok(validateForm(['Nama','Stok','URL video'],['','-1','javascript:alert(1)'])[1]);
+assert.ok(validateForm(['Nama','Stok','URL video'],['','-1','javascript:alert(1)'])[2]);
+assert.deepEqual(validateForm(['Nama','Jumlah','Ongkir'],['Demo','1','']),{});
+console.log('Admin demo state helpers passed.');

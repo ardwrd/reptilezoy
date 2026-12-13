@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - uses: actions/configure-pages@v5
       - run: npm install --no-audit --no-fund
+      - name: Verify admin demo state logic
+        run: node --experimental-strip-types scripts/admin-preview-check.mjs
       - name: Verify cart logic
         run: node --experimental-strip-types scripts/cart-check.mjs
       - run: npm run build
