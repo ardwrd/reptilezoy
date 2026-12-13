@@ -9,8 +9,8 @@
 .rz-admin :is(input,select,textarea):focus-visible{outline:2px solid var(--a-primary);outline-offset:2px}
 .rz-admin .rza-password:focus-within,.rz-admin .rza-search-field:focus-within{border-color:var(--a-primary);box-shadow:0 0 0 3px #14733c18;outline:0}
 .rz-admin :is(.rza-nav-item,.rza-quick a,.rza-related a) svg{transition:color var(--rza-feedback) var(--rza-ease)}
-.rz-admin .rza-motion-page{animation:rza-page-enter var(--rza-enter) var(--rza-out) both}
-.rz-admin .rza-auth-card{animation:rza-auth-enter var(--rza-enter) var(--rza-out) both}
+.rz-admin .rza-motion-page{animation:rza-page-enter var(--rza-enter) var(--rza-out) backwards}
+.rz-admin .rza-auth-card{animation:rza-auth-enter var(--rza-enter) var(--rza-out) backwards}
 .rz-admin .rza-motion-number{font-variant-numeric:tabular-nums;animation:rza-number-enter var(--rza-medium) var(--rza-out) both}
 .rz-admin .rza-motion-icon{animation:rza-icon-enter var(--rza-feedback) var(--rza-out) both}
 .rz-admin .rza-motion-rows{animation:rza-fade-in var(--rza-feedback) var(--rza-out) both}

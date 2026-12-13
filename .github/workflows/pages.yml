@@ -93,6 +93,12 @@ jobs:
           grep -q 'Dunia kecil' out/index.html
           grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
           printf '%s\n' "$GITHUB_SHA" > out/deployment-version.txt
+      - name: Install Chromium for admin motion smoke test
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify admin motion in browser
+        run: node scripts/admin-motion-check.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
