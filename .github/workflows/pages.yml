@@ -50,6 +50,43 @@ jobs:
           test -s out/admin/login/index.html
           test -s out/admin/forgot-password/index.html
           test -s out/admin/reset-password/index.html
+          test -s out/admin/produk/index.html
+          test -s out/admin/produk-tambah/index.html
+          test -s out/admin/produk-edit/index.html
+          test -s out/admin/produk-detail/index.html
+          test -s out/admin/stok/index.html
+          test -s out/admin/kategori/index.html
+          test -s out/admin/kategori-editor/index.html
+          test -s out/admin/pesanan/index.html
+          test -s out/admin/pesanan-tambah/index.html
+          test -s out/admin/pesanan-detail/index.html
+          test -s out/admin/pesanan-edit/index.html
+          test -s out/admin/pelanggan/index.html
+          test -s out/admin/pelanggan-detail/index.html
+          test -s out/admin/homepage/index.html
+          test -s out/admin/hero-editor/index.html
+          test -s out/admin/gecko-slider/index.html
+          test -s out/admin/featured/index.html
+          test -s out/admin/pameran/index.html
+          test -s out/admin/pameran-tambah/index.html
+          test -s out/admin/pameran-edit/index.html
+          test -s out/admin/pameran-galeri/index.html
+          test -s out/admin/panduan/index.html
+          test -s out/admin/panduan-tambah/index.html
+          test -s out/admin/panduan-edit/index.html
+          test -s out/admin/halaman/index.html
+          test -s out/admin/tentang-editor/index.html
+          test -s out/admin/cara-pemesanan-editor/index.html
+          test -s out/admin/kebijakan-editor/index.html
+          test -s out/admin/faq/index.html
+          test -s out/admin/pengaturan/index.html
+          test -s out/admin/kontak-settings/index.html
+          test -s out/admin/seo-settings/index.html
+          test -s out/admin/pemesanan-settings/index.html
+          test -s out/admin/pengguna/index.html
+          test -s out/admin/role/index.html
+          test -s out/admin/profil/index.html
+          test -s out/admin/media/index.html
           grep -q 'Preview R09 tahap awal' out/admin/index.html
           grep -q 'Dunia kecil' out/index.html
           grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
