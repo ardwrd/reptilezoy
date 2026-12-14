@@ -29,8 +29,14 @@ try{
  const kpi=page.locator('.rza-kpi-link').first();
  const before=await kpi.boundingBox();await kpi.hover();await page.waitForTimeout(220);const after=await kpi.boundingBox();
  assert.ok(before&&after&&['x','y','width','height'].every(k=>Math.abs(before[k]-after[k])<.5),'KPI hover shifts layout');
- await page.locator('.rza-period select').selectOption('30');
- await page.getByText('6',{exact:true}).first().waitFor();
+ assert.equal(await page.locator('.rza-kpi-link').count(),4);
+ await page.getByRole('heading',{name:'Produk perlu perhatian',exact:true}).waitFor();
+ assert.equal(await page.locator('.rza-sidebar').getByRole('link',{name:'Pesanan',exact:true}).count(),0);
+ assert.equal(await page.locator('.rza-content').getByText('Buat Pesanan Manual',{exact:true}).count(),0);
+ const dead=await page.evaluate(()=>Array.from(document.querySelectorAll('a[href]')).map(a=>a.getAttribute('href')).filter(h=>h&&/\/admin\/pesanan(?:-|\/|$)/.test(h)));
+ assert.deepEqual(dead,[]);
+ for(const route of ['pesanan','pesanan-tambah','pesanan-detail','pesanan-edit'])assert.equal((await page.request.get(origin+'/admin/'+route+'/')).status(),404);
+ assert.equal((await page.request.get(origin+'/konfirmasi-pemesanan/')).status(),200);
  await page.locator('.rza-profile').click();
  await page.locator('.rza-profile-pop.is-visible').waitFor();
  await page.keyboard.press('Escape');

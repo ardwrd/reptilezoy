@@ -207,115 +207,6 @@ export const screens:Record<string,AdminPreview>={
     "data": [],
     "links": []
   },
-  "pesanan": {
-    "title": "Daftar Pesanan",
-    "group": "pesanan",
-    "mode": "list",
-    "fields": [
-      "Pesanan",
-      "Pelanggan",
-      "Produk",
-      "Status"
-    ],
-    "data": [
-      [
-        "DEMO-001",
-        "Pelanggan contoh A",
-        "Leopard Gecko",
-        "Menunggu konfirmasi"
-      ],
-      [
-        "DEMO-002",
-        "Pelanggan contoh B",
-        "Feeding Bowl",
-        "Diproses"
-      ],
-      [
-        "DEMO-003",
-        "Pelanggan contoh C",
-        "Tree Frog",
-        "Selesai"
-      ]
-    ],
-    "links": [
-      [
-        "Buat Pesanan Manual",
-        "pesanan-tambah"
-      ],
-      [
-        "Detail",
-        "pesanan-detail"
-      ],
-      [
-        "Edit",
-        "pesanan-edit"
-      ]
-    ]
-  },
-  "pesanan-tambah": {
-    "title": "Buat Pesanan Manual",
-    "group": "pesanan",
-    "mode": "form",
-    "fields": [
-      "Pelanggan (nama contoh)",
-      "Produk",
-      "Jumlah",
-      "Harga",
-      "Ongkir",
-      "Catatan"
-    ],
-    "data": [],
-    "links": []
-  },
-  "pesanan-detail": {
-    "title": "Detail Pesanan",
-    "group": "pesanan",
-    "mode": "detail",
-    "fields": [
-      "Referensi",
-      "Pelanggan",
-      "Produk",
-      "Total",
-      "Status"
-    ],
-    "data": [
-      [
-        "DEMO-001",
-        "Pelanggan contoh A",
-        "Leopard Gecko",
-        "Rp350.000",
-        "Menunggu konfirmasi"
-      ]
-    ],
-    "links": [
-      [
-        "Edit pesanan",
-        "pesanan-edit"
-      ]
-    ]
-  },
-  "pesanan-edit": {
-    "title": "Edit Pesanan",
-    "group": "pesanan",
-    "mode": "form",
-    "fields": [
-      "Referensi",
-      "Produk",
-      "Jumlah",
-      "Status pesanan",
-      "Catatan"
-    ],
-    "data": [
-      [
-        "DEMO-001",
-        "Leopard Gecko",
-        "1",
-        "Menunggu konfirmasi",
-        ""
-      ]
-    ],
-    "links": []
-  },
   "pelanggan": {
     "title": "Daftar Pelanggan",
     "group": "pelanggan",
@@ -323,20 +214,20 @@ export const screens:Record<string,AdminPreview>={
     "fields": [
       "Nama",
       "Referensi",
-      "Jumlah pesanan",
+      "Kontak",
       "Status"
     ],
     "data": [
       [
         "Pelanggan contoh A",
         "DEMO-C01",
-        "1",
+        "Belum diisi",
         "Aktif"
       ],
       [
         "Pelanggan contoh B",
         "DEMO-C02",
-        "1",
+        "Belum diisi",
         "Aktif"
       ]
     ],
@@ -354,21 +245,18 @@ export const screens:Record<string,AdminPreview>={
     "fields": [
       "Nama",
       "Referensi",
-      "Pesanan"
+      "Kontak",
+      "Status"
     ],
     "data": [
       [
         "Pelanggan contoh A",
         "DEMO-C01",
-        "DEMO-001"
+        "Belum diisi",
+        "Aktif"
       ]
     ],
-    "links": [
-      [
-        "Detail pesanan",
-        "pesanan-detail"
-      ]
-    ]
+    "links": []
   },
   "homepage": {
     "title": "Homepage Management",
@@ -894,5 +782,5 @@ export const screens:Record<string,AdminPreview>={
     "links": []
   }
 };
-export const menuPaths:Record<string,string>={"Dashboard":"","Produk":"produk","Kategori":"kategori","Riwayat Stok":"stok","Pesanan":"pesanan","Pelanggan":"pelanggan","Homepage":"homepage","Pameran & Kegiatan":"pameran","Panduan Perawatan":"panduan","Halaman":"halaman","FAQ":"faq","Media Library":"media","Pengaturan":"pengaturan","Pengguna":"pengguna","Role & Permission":"role"};
+export const menuPaths:Record<string,string>={"Dashboard":"","Produk":"produk","Kategori":"kategori","Riwayat Stok":"stok","Pelanggan":"pelanggan","Homepage":"homepage","Pameran & Kegiatan":"pameran","Panduan Perawatan":"panduan","Halaman":"halaman","FAQ":"faq","Media Library":"media","Pengaturan":"pengaturan","Pengguna":"pengguna","Role & Permission":"role"};
 export const adminPath=(screen='')=>url('/admin/'+(screen?screen+'/':''));

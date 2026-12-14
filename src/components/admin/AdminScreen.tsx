@@ -15,8 +15,7 @@ const formOptions:Record<string,string[]>={
  'Jenis hewan':['Gecko','Kodok','Amfibi','Lainnya'],
  'Kategori induk':['—','Gecko','Kodok','Amfibi','Perlengkapan'],
  'Status publikasi':['Draft','Published'],
- 'Status':['Aktif','Nonaktif'],
- 'Status pesanan':['Menunggu konfirmasi','Diproses','Selesai','Batal']
+ 'Status':['Aktif','Nonaktif']
 };
 function readStorage<T,>(key:string,fallback:T):T{try{const v=sessionStorage.getItem(prefix+key);return v?JSON.parse(v) as T:fallback}catch{return fallback}}
 function writeStorage<T,>(key:string,value:T){try{sessionStorage.setItem(prefix+key,JSON.stringify(value));return true}catch{return false}}

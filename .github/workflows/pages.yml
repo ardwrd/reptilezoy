@@ -60,10 +60,10 @@ jobs:
           test -s out/admin/stok/index.html
           test -s out/admin/kategori/index.html
           test -s out/admin/kategori-editor/index.html
-          test -s out/admin/pesanan/index.html
-          test -s out/admin/pesanan-tambah/index.html
-          test -s out/admin/pesanan-detail/index.html
-          test -s out/admin/pesanan-edit/index.html
+          test ! -e out/admin/pesanan/index.html
+          test ! -e out/admin/pesanan-tambah/index.html
+          test ! -e out/admin/pesanan-detail/index.html
+          test ! -e out/admin/pesanan-edit/index.html
           test -s out/admin/pelanggan/index.html
           test -s out/admin/pelanggan-detail/index.html
           test -s out/admin/homepage/index.html
@@ -91,6 +91,8 @@ jobs:
           test -s out/admin/profil/index.html
           test -s out/admin/media/index.html
           grep -q 'Preview R09 tahap awal' out/admin/index.html
+          grep -q 'Produk perlu perhatian' out/admin/index.html
+          ! grep -q 'Buat Pesanan Manual' out/admin/index.html
           grep -q 'Dunia kecil' out/index.html
           grep -q 'Leopard Gecko' out/produk/leopard-gecko/index.html
           printf '%s\n' "$GITHUB_SHA" > out/deployment-version.txt
@@ -123,6 +125,9 @@ jobs:
             if [ "$(curl -fsSL --max-time 15 "$base/deployment-version.txt?rev=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ] &&
                curl -fsSL --max-time 15 "$base/?rev=$GITHUB_SHA" -o /tmp/rz-home.html &&
                curl -fsSL --max-time 15 "$base/produk/leopard-gecko/?rev=$GITHUB_SHA" -o /tmp/rz-product.html &&
+               curl -fsSL --max-time 15 "$base/admin/?rev=$GITHUB_SHA" -o /tmp/rz-admin.html &&
+               grep -q 'Produk perlu perhatian' /tmp/rz-admin.html &&
+               ! grep -q 'Buat Pesanan Manual' /tmp/rz-admin.html &&
                grep -q 'Dunia kecil' /tmp/rz-home.html &&
                grep -q 'Leopard Gecko' /tmp/rz-product.html; then
               echo "Published homepage and product route verified."
